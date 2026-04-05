@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Мои резюме</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container mt-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>📄 Мои резюме</h2>
+        <div>
+            <a href="/resume/new" class="btn btn-primary me-2">+ Создать новое</a>
+            <a href="/dashboard" class="btn btn-outline-secondary">← На дашборд</a>
+        </div>
+    </div>
+
+    <div th:if="${success}" class="alert alert-success" th:text="${success}"></div>
+    <div th:if="${error}" class="alert alert-danger" th:text="${error}"></div>
+
+    <div th:if="${resumes.isEmpty()}" class="text-center mt-5">
+        <p class="text-muted">У вас пока нет созданных резюме.</p>
+        <a href="/resume/new" class="btn btn-success">Создать первое резюме</a>
+    </div>
+
+    <div th:if="${!resumes.isEmpty()}" class="card shadow">
+        <div class="card-body p-0">
+            <table class="table table-hover mb-0 align-middle">
+                <thead class="table-light">
+                <tr>
+                    <th>ID</th>
+                    <th>Дата создания</th>
+                    <th>Статус</th>
+                    <th>Шаг</th>
+                    <th class="text-end">Действия</th>
+                </tr>
+                </thead>
+                <tbody>
+                <tr th:each="r : ${resumes}">
+                    <td th:text="${r.id}"></td>
+                    <td th:text="${#temporals.format(r.createdAt, 'dd.MM.yyyy HH:mm')}"></td>
+                    <td>
+                        <span th:if="${r.status.name() == 'DRAFT'}" class="badge bg-warning text-dark">Черновик</span>
+                        <span th:if="${r.status.name() == 'COMPLETED'}" class="badge bg-success">Готово</span>
+                    </td>
+                    <td th:text="${r.currentStepIndex + 1}"></td>
+                    <td class="text-end">
+                        <a th:if="${r.status.name() == 'DRAFT'}"
+                           th:href="@{/my-resumes/{id}/continue(id=${r.id})}"
+                           class="btn btn-sm btn-outline-primary">✏️ Продолжить</a>
+                        <a th:if="${r.status.name() == 'COMPLETED'}"
+                           th:href="@{/resume/{id}/review(id=${r.id})}"
+                           class="btn btn-sm btn-outline-info">👁️ Просмотр</a>
+                        <a th:href="@{/resume/{id}/export(id=${r.id})}"
+                           class="btn btn-sm btn-outline-success">⬇️ Скачать</a>
+
+                        <form th:action="@{/my-resumes/{id}/delete(id=${r.id})}" method="post" class="d-inline"
+                              onsubmit="return confirm('Вы уверены, что хотите удалить это резюме?');">
+                            <button type="submit" class="btn btn-sm btn-outline-danger">🗑️ Удалить</button>
+                        </form>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+</body>
+</html>

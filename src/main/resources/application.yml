@@ -1,0 +1,47 @@
+spring:
+  application:
+    name: resume-builder
+
+  datasource:
+    url: jdbc:postgresql://localhost:5432/resume_db
+    username: postgres
+    password: Kornev1975
+    driver-class-name: org.postgresql.Driver
+    hikari:
+      pool-name: ResumeBuilderPool
+      minimum-idle: 5
+      maximum-pool-size: 20
+      idle-timeout: 30000
+      connection-timeout: 20000
+      max-lifetime: 1200000
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: false
+    open-in-view: false
+    properties:
+      hibernate:
+        format_sql: true
+        # Драйвер автоопределится, указывать dialect вручную не нужно
+
+  thymeleaf:
+    cache: false
+    prefix: classpath:/templates/
+    suffix: .html
+
+  #security:
+  #  user:
+  #    name: admin
+  #    password: admin
+  #    roles: ADMIN
+
+server:
+  port: 8080
+
+logging:
+  level:
+    ru.yurko.exam: DEBUG
+    org.springframework.boot.autoconfigure.jdbc: INFO
+    com.zaxxer.hikari: DEBUG
+

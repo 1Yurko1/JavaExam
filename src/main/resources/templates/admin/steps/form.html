@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Форма шага</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-4" style="max-width:500px">
+    <h2 th:text="${step.id != null} ? 'Редактировать шаг' : 'Новый шаг'"></h2>
+    <form th:action="@{${actionUrl}}" th:object="${step}" method="post">
+        <div class="mb-3">
+            <label>Название</label>
+            <input type="text" th:field="*{title}" class="form-control" required>
+        </div>
+        <div class="mb-3 form-check">
+            <input type="checkbox" th:field="*{isActive}" class="form-check-input" id="activeCheck">
+            <label class="form-check-label" for="activeCheck">Активен</label>
+        </div>
+        <button type="submit" class="btn btn-primary">Сохранить</button>
+        <a href="/admin/steps" class="btn btn-secondary">Отмена</a>
+    </form>
+</div>
+</body>
+</html>

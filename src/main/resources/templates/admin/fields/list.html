@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Управление полями</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body>
+<div class="container mt-4">
+    <div th:if="${success}" class="alert alert-success alert-dismissible fade show" th:text="${success}">
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>Поля шага</h2>
+        <div>
+            <a th:href="@{/admin/steps}" class="btn btn-outline-secondary">← К списку шагов</a>
+            <a th:href="@{/admin/steps/{id}/fields/new(id=${stepId})}" class="btn btn-success ms-2">+ Добавить поле</a>
+        </div>
+    </div>
+
+    <table class="table table-bordered table-hover align-middle">
+        <thead class="table-light">
+        <tr>
+            <th width="5%">ID</th>
+            <th width="20%">Метка</th>
+            <th width="15%">Тип</th>
+            <th width="10%">Обяз.</th>
+            <th width="20%">Плейсхолдер</th>
+            <th width="30%">Действия</th>
+        </tr>
+        </thead>
+        <tbody>
+        <tr th:if="${#lists.isEmpty(fields)}">
+            <td colspan="6" class="text-center text-muted py-4">
+                Нет полей для этого шага. <a th:href="@{/admin/steps/{id}/fields/new(id=${stepId})}">Добавить первое поле</a>
+            </td>
+        </tr>
+        <tr th:each="fieldItem : ${fields}">
+            <td th:text="${fieldItem.id}"></td>
+            <td th:text="${fieldItem.label}"></td>
+            <td>
+                <span class="badge bg-info text-dark" th:text="${fieldItem.fieldType}"></span>
+            </td>
+            <td class="text-center">
+                <span th:if="${fieldItem.required}" class="badge bg-success">Да</span>
+                <span th:unless="${fieldItem.required}" class="badge bg-secondary">Нет</span>
+            </td>
+            <td class="text-muted small" th:text="${fieldItem.placeholder} ?: '—'"></td>
+            <td>
+                <a th:href="@{/admin/steps/{stepId}/fields/{fieldId}/edit(stepId=${stepId}, fieldId=${fieldItem.id})}"
+                   class="btn btn-sm btn-warning">✏️</a>
+                <form th:action="@{/admin/steps/{stepId}/fields/{fieldId}/delete(stepId=${stepId}, fieldId=${fieldItem.id})}"
+                      method="post" class="d-inline" onsubmit="return confirm('Удалить поле?');">
+                    <button type="submit" class="btn btn-sm btn-danger">🗑️</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+</div>
+</body>
+</html>

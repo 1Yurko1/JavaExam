@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org" lang="ru">
+<head>
+    <meta charset="UTF-8"/>
+    <title>Проверка резюме</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container mt-4" style="max-width: 900px;">
+    <h2 class="mb-4 text-center">Предварительный просмотр</h2>
+    <div class="card shadow mb-4">
+        <div class="card-body">
+            <div th:each="section : ${review.sections}" class="mb-4">
+                <h4 class="border-bottom pb-2" th:text="${section.stepTitle}"></h4>
+                <div class="row" th:each="field : ${section.fields}">
+                    <div class="col-md-4 fw-bold" th:text="${field.label}"></div>
+                    <div class="col-md-8">
+                        <span th:text="${field.value}" th:if="${!#strings.isEmpty(field.value)}"></span>
+                        <i class="text-muted" th:if="${#strings.isEmpty(field.value)}">Не заполнено</i>
+                    </div>
+            </div>
+        </div>
+        <div class="d-flex justify-content-between mt-4">
+            <a th:href="@{/resume/{id}/step/{idx}(id=${resumeId}, idx=${review.sections.size() - 2})}" class="btn btn-outline-secondary">← Редактировать</a>
+            <a th:href="@{/resume/{id}/export(id=${resumeId})}" class="btn btn-success">Выбрать формат и скачать</a>
+        </div>
+    </div>
+</div>
+<div class="text-center"><a href="/dashboard" class="btn btn-link">Вернуться в панель управления</a></div>
+</div>
+</body>
+</html>
